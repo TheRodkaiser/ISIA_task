@@ -46,7 +46,22 @@ public class Matriz {
             } 
         } 
         return matrizResultante; 
-    } 
+    }
+
+    public static Matriz traspuesta(Matriz a) {
+        int filasA = a.getDimension().height;
+        int columnasA = a.getDimension().width;
+
+        Matriz matrizResultante = new Matriz(columnasA, filasA, false);
+
+        for (int fila = 0; fila < filasA; fila++) {
+            for (int col = 0; col < columnasA; col++) {
+                matrizResultante.datos[fila][col] = a.datos[col][fila];
+            }
+        }
+
+        return matrizResultante;
+    }
 
     public static Matriz multiplicarDosMatrices(Matriz a, Matriz b) throws DimensionesIncompatibles {
         int filasA = a.getDimension().height;
