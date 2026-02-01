@@ -48,6 +48,30 @@ public class Matriz {
         return matrizResultante; 
     } 
 
+    public static Matriz multiplicarDosMatrices(Matriz a, Matriz b) throws DimensionesIncompatibles {
+        int filasA = a.getDimension().height;
+        int columnasA = a.getDimension().width;
+        int filasB = b.getDimension().height;
+        int columnasB = b.getDimension().width;
+
+        if (columnasA != filasB)
+            throw new DimensionesIncompatibles("La multiplicación requiere que columnas(A) = filas(B)");
+
+        Matriz matrizResultante = new Matriz(filasA, columnasB, false);
+
+        for (int fila = 0; fila < filasA; fila++) {
+            for (int col = 0; col < columnasB; col++) {
+                int suma = 0;
+                for (int k = 0; k < columnasA; k++) {
+                    suma += a.datos[k][fila] * b.datos[col][k];
+                }
+                matrizResultante.datos[col][fila] = suma;
+            }
+        }
+
+        return matrizResultante;
+    }
+
     @Override
     public String toString(){
         String ret = "";
